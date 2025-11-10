@@ -1,0 +1,47 @@
+CREATE DATABASE apprestaurante;
+USE apprestaurante;
+
+CREATE TABLE cd_usuario ( id INT  AUTO_INCREMENT PRIMARY KEY,
+nm_usuario VARCHAR(100) NOT NULL,
+nml_usuario VARCHAR(100) NOT NULL,
+sen_usuario VARCHAR(100) NOT NULL
+);
+
+
+CREATE TABLE cd_restaurante (
+    id INT AUTO_INCREMENT PRIMARY KEY ,
+    nm_restaurante VARCHAR(100) NOT NULL,
+    tp_restaurante VARCHAR(100) NOT NULL,
+    vl_restaurante DECIMAL(10, 8) NOT NULL
+    
+);
+
+
+
+SELECT*FROM cd_usuario;
+
+CREATE TABLE cd_prato (
+    id INT AUTO_INCREMENT PRIMARY KEY ,
+    nm_prato VARCHAR(100) NOT NULL,
+    img_prato VARCHAR(255), 
+    cd_restaurante INT NOT NULL,
+    FOREIGN KEY (cd_restaurante) REFERENCES  cd_restaurante(id)
+        
+);
+
+
+CREATE TABLE cd_avaliacao (
+    id INT AUTO_INCREMENT PRIMARY KEY ,
+    vl_avaliacao FLOAT,
+	ds_avalicao VARCHAR(50),
+    cd_usuario INT NOT NULL,
+    cd_restaurante INT NOT NULL,
+    FOREIGN KEY (cd_usuario) REFERENCES cd_usuario (id),
+	FOREIGN KEY (cd_restaurante) REFERENCES  cd_restaurante(id)
+       
+);
+iNSERT INTO cd_usuario (nm_usuario, sen_usuario, nml_usuario) VALUES ( 'Patrick', '12345', 'patrick@hotmail.com');
+iNSERT INTO cd_usuario (nm_usuario, sen_usuario, nml_usuario) VALUES ( 'lucas', '12345', 'lucas@hotmail.com');
+iNSERT INTO cd_usuario (nm_usuario, sen_usuario, nml_usuario) VALUES ( 'ligia', '123456', 'ligia@hotmail.com');
+iNSERT INTO cd_usuario (nm_usuario, sen_usuario, nml_usuario) VALUES ( 'matheus', '123456', 'matheus@hotmail.com');
+iNSERT INTO cd_usuario (nm_usuario, sen_usuario, nml_usuario) VALUES ( 'lucio', '123456', 'lucio@hotmail.com');
